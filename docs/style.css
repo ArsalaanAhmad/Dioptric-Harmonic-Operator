@@ -1,0 +1,182 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #111821;
+  --line: #263242;
+  --text: #dbe5f0;
+  --muted: #9badc1;
+  --accent: #6ea7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Consolas", "Menlo", "Monaco", "Liberation Mono", monospace;
+  line-height: 1.45;
+}
+
+.page {
+  width: min(1040px, 94vw);
+  margin: 2rem auto 2.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.subtitle {
+  margin: 0.45rem 0 0.35rem;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.control-grid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 62px 120px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.control-row span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+input[type="number"] {
+  width: 100%;
+  color: var(--text);
+  background: #0c1219;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.readouts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.value-cell {
+  background: #0c131b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.value-cell span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.value-cell output {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.9rem;
+}
+
+.visual-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #0c131b;
+}
+
+.visual-label {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#plotCanvas,
+#axisCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #0a1017;
+  border: 1px solid #1f2c3c;
+  border-radius: 6px;
+}
+
+.axis-block {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.axis-text {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .readouts-grid,
+  .visual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .control-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+}

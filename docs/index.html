@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dioptric Harmonic Operator Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main id="demoPage" class="page">
+      <header id="heroPanel" class="panel hero">
+        <h1 id="pageTitle">Dioptric Harmonic Operator</h1>
+        <p id="pageSubtitle" class="subtitle">Second-order harmonic representation of sphero-cylindrical refraction.</p>
+        <p id="modelNote" class="note">Astigmatism is modeled as a second-order angular harmonic with 180° symmetry.</p>
+      </header>
+
+      <section id="inputsPanel" class="panel" aria-labelledby="inputsTitle">
+        <h2 id="inputsTitle">Inputs</h2>
+        <div class="control-grid">
+          <label id="sphControl" class="control-row" for="sphInput">
+            <span>SPH</span>
+            <input id="sphInput" type="number" min="-20" max="20" step="0.25" value="-2.00">
+            <input id="sphSlider" type="range" min="-20" max="20" step="0.25" value="-2.00">
+          </label>
+
+          <label id="cylControl" class="control-row" for="cylInput">
+            <span>CYL</span>
+            <input id="cylInput" type="number" min="-20" max="20" step="0.25" value="-1.50">
+            <input id="cylSlider" type="range" min="-20" max="20" step="0.25" value="-1.50">
+          </label>
+
+          <label id="axisControl" class="control-row" for="axisInput">
+            <span>AXIS</span>
+            <input id="axisInput" type="number" step="1" value="30">
+            <input id="axisSlider" type="range" min="0" max="179" step="1" value="30">
+          </label>
+        </div>
+      </section>
+
+      <section id="readoutsLayout" class="readouts-grid">
+        <section id="coeffsPanel" class="panel" aria-labelledby="coeffsTitle">
+          <h2 id="coeffsTitle">Harmonic Coefficients</h2>
+          <div class="value-grid">
+            <div class="value-cell"><span>M</span><output id="coeffM">0.0000</output></div>
+            <div class="value-cell"><span>a</span><output id="coeffA">0.0000</output></div>
+            <div class="value-cell"><span>b</span><output id="coeffB">0.0000</output></div>
+          </div>
+        </section>
+
+        <section id="reconPanel" class="panel" aria-labelledby="reconTitle">
+          <h2 id="reconTitle">Reconstructed Prescription</h2>
+          <div class="value-grid">
+            <div class="value-cell"><span>SPH</span><output id="reconSph">0.00</output></div>
+            <div class="value-cell"><span>CYL</span><output id="reconCyl">0.00</output></div>
+            <div class="value-cell"><span>AXIS</span><output id="reconAxis">0.00</output></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="visualsPanel" class="panel" aria-labelledby="visualsTitle">
+        <h2 id="visualsTitle">Operator Views</h2>
+        <div class="visual-grid">
+          <div class="visual-block">
+            <p class="visual-label">P(theta) over [0, 180)</p>
+            <canvas id="plotCanvas" width="960" height="340" aria-label="P(theta) plot"></canvas>
+          </div>
+          <div class="visual-block axis-block">
+            <p class="visual-label">Axis Meridian</p>
+            <canvas id="axisCanvas" width="240" height="240" aria-label="Axis orientation indicator"></canvas>
+            <p id="axisText" class="axis-text">Axis: 0.0°</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
