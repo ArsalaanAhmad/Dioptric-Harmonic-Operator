@@ -11,66 +11,86 @@
     <main id="demoPage" class="page">
       <header id="heroPanel" class="panel hero">
         <h1 id="pageTitle">Dioptric Harmonic Operator</h1>
-        <p id="pageSubtitle" class="subtitle">Second-order harmonic representation of sphero-cylindrical refraction.</p>
+        <p id="pageSubtitle" class="subtitle">Live visual model of prescription power by meridian angle.</p>
         <p id="modelNote" class="note">Astigmatism is modeled as a second-order angular harmonic with 180° symmetry.</p>
+        <p id="plainSummary" class="plain-summary">Set SPH, CYL, and AXIS to see how power changes with orientation.</p>
       </header>
 
-      <section id="inputsPanel" class="panel" aria-labelledby="inputsTitle">
-        <h2 id="inputsTitle">Inputs</h2>
-        <div class="control-grid">
-          <label id="sphControl" class="control-row" for="sphInput">
-            <span>SPH</span>
-            <input id="sphInput" type="number" min="-20" max="20" step="0.25" value="-2.00">
-            <input id="sphSlider" type="range" min="-20" max="20" step="0.25" value="-2.00">
-          </label>
+      <section id="workspacePanel" class="workspace">
+        <section id="inputsPanel" class="panel" aria-labelledby="inputsTitle">
+          <h2 id="inputsTitle">Inputs</h2>
+          <div class="control-grid">
+            <label id="sphControl" class="control-row" for="sphInput">
+              <span>SPH</span>
+              <input id="sphInput" type="number" min="-20" max="20" step="0.25" value="-2.00">
+              <input id="sphSlider" type="range" min="-20" max="20" step="0.25" value="-2.00">
+            </label>
 
-          <label id="cylControl" class="control-row" for="cylInput">
-            <span>CYL</span>
-            <input id="cylInput" type="number" min="-20" max="20" step="0.25" value="-1.50">
-            <input id="cylSlider" type="range" min="-20" max="20" step="0.25" value="-1.50">
-          </label>
+            <label id="cylControl" class="control-row" for="cylInput">
+              <span>CYL</span>
+              <input id="cylInput" type="number" min="-20" max="20" step="0.25" value="-1.50">
+              <input id="cylSlider" type="range" min="-20" max="20" step="0.25" value="-1.50">
+            </label>
 
-          <label id="axisControl" class="control-row" for="axisInput">
-            <span>AXIS</span>
-            <input id="axisInput" type="number" step="1" value="30">
-            <input id="axisSlider" type="range" min="0" max="179" step="1" value="30">
-          </label>
-        </div>
-      </section>
+            <label id="axisControl" class="control-row" for="axisInput">
+              <span>AXIS</span>
+              <input id="axisInput" type="number" step="1" value="30">
+              <input id="axisSlider" type="range" min="0" max="179" step="1" value="30">
+            </label>
+          </div>
+        </section>
 
-      <section id="readoutsLayout" class="readouts-grid">
-        <section id="coeffsPanel" class="panel" aria-labelledby="coeffsTitle">
-          <h2 id="coeffsTitle">Harmonic Coefficients</h2>
-          <div class="value-grid">
+        <section id="readoutsPanel" class="panel" aria-labelledby="readoutsTitle">
+          <h2 id="readoutsTitle">Readouts</h2>
+
+          <h3 class="mini-title">Coefficients</h3>
+          <div id="coeffGrid" class="value-grid">
             <div class="value-cell"><span>M</span><output id="coeffM">0.0000</output></div>
             <div class="value-cell"><span>a</span><output id="coeffA">0.0000</output></div>
             <div class="value-cell"><span>b</span><output id="coeffB">0.0000</output></div>
           </div>
-        </section>
 
-        <section id="reconPanel" class="panel" aria-labelledby="reconTitle">
-          <h2 id="reconTitle">Reconstructed Prescription</h2>
-          <div class="value-grid">
+          <h3 class="mini-title">Reconstructed</h3>
+          <div id="reconGrid" class="value-grid">
             <div class="value-cell"><span>SPH</span><output id="reconSph">0.00</output></div>
             <div class="value-cell"><span>CYL</span><output id="reconCyl">0.00</output></div>
             <div class="value-cell"><span>AXIS</span><output id="reconAxis">0.00</output></div>
           </div>
-        </section>
-      </section>
 
-      <section id="visualsPanel" class="panel" aria-labelledby="visualsTitle">
-        <h2 id="visualsTitle">Operator Views</h2>
-        <div class="visual-grid">
-          <div class="visual-block">
-            <p class="visual-label">P(theta) over [0, 180)</p>
-            <canvas id="plotCanvas" width="960" height="340" aria-label="P(theta) plot"></canvas>
+          <h3 class="mini-title">Power Range</h3>
+          <div id="rangeGrid" class="value-grid">
+            <div class="value-cell"><span>Min</span><output id="powerMin">0.00</output></div>
+            <div class="value-cell"><span>Max</span><output id="powerMax">0.00</output></div>
+            <div class="value-cell"><span>Span</span><output id="powerSpan">0.00</output></div>
           </div>
-          <div class="visual-block axis-block">
-            <p class="visual-label">Axis Meridian</p>
-            <canvas id="axisCanvas" width="240" height="240" aria-label="Axis orientation indicator"></canvas>
-            <p id="axisText" class="axis-text">Axis: 0.0°</p>
+        </section>
+
+        <section id="visualsPanel" class="panel" aria-labelledby="visualsTitle">
+          <h2 id="visualsTitle">Interactive Views</h2>
+          <div id="plotTools" class="plot-tools">
+            <label for="thetaInput">Probe angle</label>
+            <input id="thetaInput" type="number" min="0" max="179" step="1" value="0">
+            <input id="thetaSlider" type="range" min="0" max="179" step="1" value="0">
+            <button id="playButton" type="button">Auto sweep</button>
+            <output id="probeValue">P(0 deg) = 0.00 D</output>
           </div>
-        </div>
+
+          <canvas id="plotCanvas" width="980" height="320" aria-label="Interactive plot of P(theta)"></canvas>
+
+          <div class="mini-visuals">
+            <div class="visual-block">
+              <p class="visual-label">Axis Meridian</p>
+              <canvas id="axisCanvas" width="220" height="220" aria-label="Axis orientation indicator"></canvas>
+              <p id="axisText" class="axis-text">Axis: 0.0°</p>
+            </div>
+
+            <div class="visual-block">
+              <p class="visual-label">Eye Shape Simulation</p>
+              <canvas id="eyeCanvas" width="220" height="220" aria-label="Stylized corneal shape simulation"></canvas>
+              <p class="axis-text">Stylized toric front view (illustrative only).</p>
+            </div>
+          </div>
+        </section>
       </section>
     </main>
   </body>
